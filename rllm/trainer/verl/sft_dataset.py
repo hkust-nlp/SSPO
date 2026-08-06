@@ -17,20 +17,25 @@ class RLLMSFTDataset(MultiTurnSFTDataset):
 
         self.parser = ChatTemplateParser.get_parser(tokenizer)
 
-    def _tokenize_and_mask(self, messages):
+    def _tokenize_and_mask(self, messages, tools=None):
         if self.tokenize_and_mask_method == "cumulative":
-            return self._tokenize_and_mask_cumulative(messages)
+            return self._tokenize_and_mask_cumulative(messages, tools=tools)
         elif self.tokenize_and_mask_method == "stepwise":
-            return self._tokenize_and_mask_stepwise(messages)
+            return self._tokenize_and_mask_stepwise(messages, tools=tools)
         else:
             raise ValueError(f"Unknown tokenize_and_mask_method {self.tokenize_and_mask_method}")
 
-    def _tokenize_and_mask_cumulative(self, messages):
+    def _tokenize_and_mask_cumulative(self, messages, tools=None):
         tokens = []
         loss_mask = []
 
         for i in range(len(messages)):
-            parsed_msg = self.parser.parse([messages[i]], is_first_msg=(i == 0), add_generation_prompt=False)
+            parsed_msg = self.parser.parse(
+                [messages[i]],
+                is_first_msg=(i == 0),
+                add_generation_prompt=False,
+                tools=tools,
+            )
             ids = self.tokenizer.encode(parsed_msg, add_special_tokens=False)
             if messages[i]["role"] == "assistant":
                 loss_mask.extend([1] * len(ids))
@@ -40,7 +45,7 @@ class RLLMSFTDataset(MultiTurnSFTDataset):
 
         return tokens, loss_mask
 
-    def _tokenize_and_mask_stepwise(self, messages):
+    def _tokenize_and_mask_stepwise(self, messages, tools=None):
         tokens = []
         loss_mask = []
 
@@ -52,7 +57,12 @@ class RLLMSFTDataset(MultiTurnSFTDataset):
         assert last_assistant_idx != -1, "No assistant message found in chat_completions"
 
         for i in range(len(messages)):
-            parsed_msg = self.parser.parse([messages[i]], is_first_msg=(i == 0), add_generation_prompt=False)
+            parsed_msg = self.parser.parse(
+                [messages[i]],
+                is_first_msg=(i == 0),
+                add_generation_prompt=False,
+                tools=tools,
+            )
             ids = self.tokenizer.encode(parsed_msg, add_special_tokens=False)
             if i == last_assistant_idx and messages[i]["role"] == "assistant":
                 loss_mask.extend([1] * len(ids))
@@ -64,8 +74,9 @@ class RLLMSFTDataset(MultiTurnSFTDataset):
 
     def __getitem__(self, item):
         messages = self.messages[item]
+        tools = self.tools[item] if self.tools is not None else None
 
-        tokens, loss_mask = self._tokenize_and_mask(messages)
+        tokens, loss_mask = self._tokenize_and_mask(messages, tools=tools)
 
         input_ids = torch.tensor(tokens, dtype=torch.long)
         loss_mask = torch.tensor(loss_mask, dtype=torch.long)

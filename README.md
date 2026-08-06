@@ -69,8 +69,6 @@ set +a
 
 The pipeline uses OpenAI-compatible endpoints for question synthesis, Evidence Anchor annotation, teacher-trajectory generation, webpage extraction, and answer judging. Web search and webpage retrieval use Serper and Jina Reader. Following the paper setup, question synthesis and Evidence Anchor annotation use a DeepSeek reasoning endpoint, teacher trajectories use a locally served GPT-OSS-120B endpoint, and answer evaluation uses a DeepSeek judge.
 
-All credentials and service locations are read from environment variables. No API keys are stored in this repository.
-
 ## 📚Dataset
 
 The training data are available at [WaitHZ/SSPO-data](https://huggingface.co/datasets/WaitHZ/SSPO-data).
