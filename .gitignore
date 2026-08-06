@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.parquet
+*.jsonl
+checkpoints/
+tensorboard_logs/
+logs/
+wandb/
+.DS_Store
+
