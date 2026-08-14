@@ -3,7 +3,7 @@
   <h3 align="center">Beyond Outcome Rewards: Step-Level Self-Distilled Policy Optimization for Deep Search Agents</h3>
 
   <p align="center">
-    <a href="#">📄 arXiv</a> •
+    <a href="https://arxiv.org/abs/2608.12764">📄 arXiv</a> •
     <a href="https://github.com/hkust-nlp/SSPO">💻 Code</a> •
     <a href="https://huggingface.co/datasets/WaitHZ/SSPO-data">🤗 Dataset</a>
   </p>
@@ -177,6 +177,8 @@ SSPO/
 ```
 
 ## 🚩Citation
+
+If you found our project useful, please cite us as:
 
 ```bib
 @misc{wu2026outcomerewardssteplevelselfdistilled,
