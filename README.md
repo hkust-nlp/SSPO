@@ -179,7 +179,15 @@ SSPO/
 ## 🚩Citation
 
 ```bib
-
+@misc{wu2026outcomerewardssteplevelselfdistilled,
+      title={Beyond Outcome Rewards: Step-Level Self-Distilled Policy Optimization for Deep Search Agents}, 
+      author={Haoze Wu and Chuqiao Kuang and Tianyi Zhuang and Xiaoguang Li},
+      year={2026},
+      eprint={2608.12764},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2608.12764}, 
+}
 ```
 
 ## 🌻Acknowledgement
